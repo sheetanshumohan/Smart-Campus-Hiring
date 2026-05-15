@@ -1,0 +1,342 @@
+:root {
+  --ar-primary: #0f172a;
+  --ar-secondary: #64748b;
+  --ar-accent: #6366f1;
+  --ar-success: #10b981;
+  --ar-warning: #f59e0b;
+  --ar-info: #3b82f6;
+  --ar-danger: #ef4444;
+  --ar-bg: #f8fafc;
+  --ar-card: #ffffff;
+  --ar-border: #e2e8f0;
+  --ar-glass: rgba(255, 255, 255, 0.7);
+  --ar-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+.ar-container {
+  padding: 2rem;
+  background-color: var(--ar-bg);
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.ar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.ar-title-group h1 {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--ar-primary);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+
+.ar-subtitle {
+  color: var(--ar-secondary);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.ar-job-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid var(--ar-border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ar-primary);
+  margin-top: 1rem;
+}
+
+/* Layout Grid */
+.ar-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .ar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Main Panel */
+.ar-main-panel {
+  background: white;
+  border-radius: 2.5rem;
+  border: 1px solid var(--ar-border);
+  box-shadow: var(--ar-shadow);
+  overflow: hidden;
+}
+
+.ar-table-container {
+  overflow-x: auto;
+}
+
+.ar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ar-table th {
+  text-align: left;
+  padding: 1.25rem 1.5rem;
+  background: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ar-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--ar-border);
+}
+
+.ar-table td {
+  padding: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ar-row {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ar-row:hover {
+  background-color: #f8fafc;
+}
+
+.ar-row.expanded {
+  background-color: #f1f5ff;
+}
+
+/* Score Badge */
+.ar-score-badge {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: var(--ar-primary);
+  background: white;
+  box-shadow: inset 0 0 0 4px #f1f5f9;
+}
+
+.ar-score-badge svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ar-score-badge circle {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* Breakdown Bar */
+.ar-breakdown {
+  display: flex;
+  height: 8px;
+  width: 140px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ar-breakdown-segment {
+  height: 100%;
+}
+
+/* Skills Tags */
+.ar-skills-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.ar-skill-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: var(--ar-secondary);
+  text-transform: uppercase;
+}
+
+/* Actions */
+.ar-action-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ar-border);
+  background: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ar-action-btn.shortlist {
+  background: var(--ar-success);
+  color: white;
+  border-color: var(--ar-success);
+}
+
+.ar-action-btn.reject {
+  color: var(--ar-danger);
+}
+
+.ar-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar */
+.ar-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 2rem;
+}
+
+.ar-filter-card {
+  background: var(--ar-glass);
+  backdrop-filter: blur(16px);
+  border-radius: 2rem;
+  border: 1px solid white;
+  padding: 2rem;
+  box-shadow: var(--ar-shadow);
+}
+
+.ar-filter-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ar-slider-group {
+  margin-bottom: 1.5rem;
+}
+
+.ar-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ar-secondary);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.ar-slider {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ar-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--ar-accent);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+}
+
+.ar-weight-total {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ar-weight-total.error {
+  background: #fef2f2;
+  color: var(--ar-danger);
+}
+
+/* Accordion Content */
+.ar-expanded-content {
+  padding: 2rem;
+  background: #fcfdfe;
+  border-top: 1px solid #f1f5f9;
+}
+
+.ar-reasoning {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ar-primary);
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--ar-border);
+  position: relative;
+}
+
+.ar-reasoning::before {
+  content: '"';
+  position: absolute;
+  top: 1rem;
+  left: 0.5rem;
+  font-size: 3rem;
+  font-family: serif;
+  color: #e2e8f0;
+  line-height: 1;
+}
+
+.ar-verdict-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ar-verdict-badge.strongly { background: #dcfce7; color: #166534; }
+.ar-verdict-badge.recommended { background: #eff6ff; color: #1e40af; }
+.ar-verdict-badge.consider { background: #fffbeb; color: #92400e; }
+.ar-verdict-badge.not { background: #fef2f2; color: #991b1b; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ar-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}

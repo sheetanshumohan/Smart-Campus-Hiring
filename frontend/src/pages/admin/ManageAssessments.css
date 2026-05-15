@@ -1,0 +1,167 @@
+:root {
+  --ma-primary: #6366f1;
+  --ma-bg: #fdfdff;
+  --ma-card: #ffffff;
+  --ma-border: #f1f5f9;
+  --ma-text: #0f172a;
+  --ma-muted: #64748b;
+}
+
+.ma-container {
+  padding: 3rem;
+  background-color: var(--ma-bg);
+  min-height: 100vh;
+}
+
+/* Stats Deck */
+.ma-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.ma-stat-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 2rem;
+  border: 1px solid var(--ma-border);
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.02);
+}
+
+.ma-stat-val {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--ma-text);
+  line-height: 1;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.ma-stat-label {
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: var(--ma-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Table Area */
+.ma-content-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2.5rem;
+}
+
+.ma-table-wrapper {
+  background: white;
+  border-radius: 2.5rem;
+  border: 1px solid var(--ma-border);
+  overflow: hidden;
+  box-shadow: 0 4px 25px -10px rgba(0, 0, 0, 0.05);
+}
+
+.ma-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ma-table th {
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: var(--ma-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #fdfdff;
+  border-bottom: 1px solid var(--ma-border);
+}
+
+.ma-table td {
+  padding: 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ma-text);
+  border-bottom: 1px solid var(--ma-border);
+}
+
+.ma-row-expand {
+  background: #fdfdff;
+}
+
+/* Kanban */
+.ma-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.ma-kanban-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ma-kanban-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+/* Activity Panel */
+.ma-activity-panel {
+  background: white;
+  border-radius: 2.5rem;
+  padding: 2.5rem;
+  border: 1px solid var(--ma-border);
+  align-self: start;
+}
+
+/* Charts */
+.ma-chart-mini {
+  height: 40px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.ma-chart-bar {
+  flex: 1;
+  background: var(--ma-primary);
+  opacity: 0.2;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+}
+
+.ma-chart-bar:hover {
+  opacity: 1;
+}
+
+/* Analytics Section */
+.ma-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  margin-top: 4rem;
+}
+
+.ma-analytics-card {
+  background: white;
+  border-radius: 2.5rem;
+  padding: 2.5rem;
+  border: 1px solid var(--ma-border);
+}
+
+/* Modal Overlay */
+.ma-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

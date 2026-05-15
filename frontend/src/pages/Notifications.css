@@ -1,0 +1,240 @@
+:root {
+  --n-primary: #3b82f6;
+  --n-bg: #f8fafc;
+  --n-card: #ffffff;
+  --n-border: #e2e8f0;
+  --n-text: #0f172a;
+  --n-muted: #64748b;
+}
+
+.notifications-container {
+  padding: 2.5rem;
+  background-color: var(--n-bg);
+  min-height: 100vh;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.notifications-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--n-text);
+  letter-spacing: -0.025em;
+}
+
+.notifications-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Tabs */
+.notifications-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--n-border);
+  overflow-x: auto;
+}
+
+.notifications-tab {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--n-muted);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.notifications-tab:hover {
+  background: white;
+  color: var(--n-text);
+}
+
+.notifications-tab.active {
+  background: white;
+  color: var(--n-primary);
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);
+}
+
+/* List */
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notification-item {
+  background: white;
+  border: 1px solid var(--n-border);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  display: flex;
+  gap: 1.25rem;
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.notification-item:hover {
+  border-color: var(--n-primary);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.notification-item.unread {
+  border-left: 4px solid var(--n-primary);
+  background: #f0f7ff;
+}
+
+.notification-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.25rem;
+}
+
+.notification-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--n-text);
+}
+
+.notification-item.unread .notification-title {
+  font-weight: 800;
+}
+
+.notification-desc {
+  font-size: 0.875rem;
+  color: var(--n-muted);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.notification-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--n-muted);
+}
+
+/* Unread Dot */
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--n-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Item Actions */
+.notification-item-actions {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.notification-item:hover .notification-item-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid var(--n-border);
+  color: var(--n-muted);
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background: var(--n-primary);
+  color: white;
+  border-color: var(--n-primary);
+}
+
+.action-btn.delete:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+/* Empty State */
+.notifications-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  background: #f1f5f9;
+  border-radius: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.empty-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--n-text);
+  margin-bottom: 0.5rem;
+}
+
+.empty-desc {
+  font-size: 0.875rem;
+  color: var(--n-muted);
+}
+
+/* Buttons */
+.btn-ghost-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--n-muted);
+  border-radius: 0.75rem;
+  transition: all 0.2s;
+}
+
+.btn-ghost-sm:hover {
+  background: #f1f5f9;
+  color: var(--n-text);
+}
